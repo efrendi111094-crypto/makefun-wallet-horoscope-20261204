@@ -28,6 +28,7 @@ def main() -> None:
     assert 1 <= len(text) <= 140, f"horoscope is {len(text)} chars"
     assert len(text.split()) <= 20, f"horoscope is {len(text.split())} words"
     assert text.strip(), "horoscope must not be only whitespace"
+    assert "\n" not in text, "horoscope must be a single line"
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(text)
 
